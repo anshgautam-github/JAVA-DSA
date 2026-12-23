@@ -39,7 +39,29 @@ class Solution {
 
 
    
+public ListNode deleteKthNode(ListNode head, int k) {
 
+    if (head == null) return null;
+
+    if (k == 1) return head.next;
+
+    ListNode temp = head;
+
+    for (int i = 1; i < k - 1; i++) {
+        if (temp.next == null) return head;
+        temp = temp.next;
+    }
+
+    if (temp.next == null) return head;
+
+    temp.next = temp.next.next;
+
+    return head;
+}
+
+
+// Step 1: Move temp k-1 = 2 positions?
+// Careful! Since temp starts at the head (position 1), you need to move it only k-2 times
 
    
 // Interview Follow-ups
